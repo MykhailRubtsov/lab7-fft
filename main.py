@@ -3,7 +3,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # Глобальні налаштування стилю звіту
-plt.rcParams["figure.figsize"] = (12.5, plt.rcParams["font.size"] = 108.5)
+plt.rcParams["figure.figsize"] = (12.5, 8.5)
+plt.rcParams["font.size"] = 10
 plt.rcParams["axes.grid"] = True
 plt.rcParams["grid.linestyle"] = ":"
 plt.rcParams["grid.alpha"] = 0.7
