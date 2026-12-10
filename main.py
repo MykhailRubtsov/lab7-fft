@@ -28,3 +28,20 @@ def fft_recursive(x: np.ndarray) -> np.ndarray:
     """Рекурсивний алгоритм ШПФ (Кулі — Тьюкі) для N = 2^p."""
     # TODO: Реалізувати базовий випадок (N <= 1) та рекурсивне розбиття на x[::2] і x[1::2]
     pass
+
+
+# main
+T = 1.0
+N = 256
+variant = 5
+sigma = 0.15
+t = np.linspace(0, T, N, endpoint=False)
+rng = np.random.default_rng(seed=variant)
+x_clean = (1.5 + 0.7 * np.cos(2 * np.pi * 2 * t)) * np.sin(2 * np.pi * 24 * t)
+noise = rng.normal(0, sigma, size=N)
+x = x_clean + noise
+np.savez("signal_data.npz", t=t, x=x)
+data = np.load("signal_data.npz")
+t = data["t"]
+x = data["x"]
+X = dft_matrix(x)
