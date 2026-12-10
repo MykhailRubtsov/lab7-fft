@@ -74,3 +74,12 @@ t_fft = time.perf_counter() - t0
 print(f"Time for DFT: {t_dft * 1000:.2f} ms")
 print(f"Time for FFT: {t_fft * 1000:.2f} ms")
 print(f"Acceleration: {t_dft / t_fft:.1f}x")
+
+rmse_list = []
+M_values = np.arange(1, N // 2 + 1)
+for M in M_values:
+    x_rec = idft_approx(X, M)
+    rmse_list.append(np.sqrt(np.mean((x - x_rec) ** 2)))
+rmse_values = np.array(rmse_list)
+valid = M_values[rmse_values <= 0.18]
+M_opt = int(valid[0]) if valid.size > 0 else N // 2
