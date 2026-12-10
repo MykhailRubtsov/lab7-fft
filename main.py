@@ -2,6 +2,8 @@ import numpy as np
 
 import matplotlib.pyplot as plt
 
+import time
+
 # Глобальні налаштування стилю звіту
 plt.rcParams["figure.figsize"] = (12.5, 8.5)
 plt.rcParams["font.size"] = 10
@@ -32,8 +34,13 @@ def idft_approx(X: np.ndarray, M: int) -> np.ndarray:
 
 def fft_recursive(x: np.ndarray) -> np.ndarray:
     """Рекурсивний алгоритм ШПФ (Кулі — Тьюкі) для N = 2^p."""
-    # TODO: Реалізувати базовий випадок (N <= 1) та рекурсивне розбиття на x[::2] і x[1::2]
-    pass
+    N = x.size
+    if N <= 1:
+        return x.astype(np.complex128)
+    even = fft_recursive(x[::2])
+    odd = fft_recursive(x[1::2])
+    factor = np.exp(-2j * np.pi * np.arange(N // 2) / N) * odd
+    return np.concatenate([even + factor, even - factor])
 
 
 # main
@@ -51,3 +58,19 @@ data = np.load("signal_data.npz")
 t = data["t"]
 x = data["x"]
 X = dft_matrix(x)
+
+# comparing dft_matrix and fft_recursive with benchmarks and measuring time of it's executing
+X_fft = fft_recursive(x)
+X_ref = np.fft.fft(x)
+print("DFT comparing with benchmark:", np.allclose(X, X_ref))
+print("FFT comparing with benchmark:", np.allclose(X_fft, X_ref))
+x_bench = rng.normal(size=1024)
+t0 = time.perf_counter()
+dft_matrix(x_bench)
+t_dft = time.perf_counter() - t0
+t0 = time.perf_counter()
+fft_recursive(x_bench)
+t_fft = time.perf_counter() - t0
+print(f"Time for DFT: {t_dft * 1000:.2f} ms")
+print(f"Time for FFT: {t_fft * 1000:.2f} ms")
+print(f"Acceleration: {t_dft / t_fft:.1f}x")
