@@ -88,7 +88,7 @@ M_opt = int(valid[0]) if valid.size > 0 else N // 2
 # drawing graphs
 M1, M2, rmse_max, fs = 20, 24, 0.18, N / T
 x_rec_opt = idft_approx(X, M_opt)
-fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, figsize=(13, 8.5), layout="constrained")
+fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, layout="constrained")
 
 # 1. Time-domain signals
 ax1.scatter(t, x, s=10, color="0.6", label="Noisy signal x(t)")
